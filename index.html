@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="./manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#08090d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ULTRON // Personal AI</title>
+<style>
+:root{--red:#ff2638;--red2:#a9081c;--bg:#08090d;--panel:#10131a;--line:#292d38;--muted:#89909f;--white:#f4f5f8;--glow:0 0 24px #ff263833}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#251017 0,#0a0b10 42%,#06070a 100%);color:var(--white);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent)}
+header{height:70px;border-bottom:1px solid #ffffff16;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;position:relative;z-index:2;background:#08090dbb;backdrop-filter:blur(16px)}
+.brand{letter-spacing:5px;font-weight:800;font-size:18px}.brand span{color:var(--red)}.status{font-size:11px;color:#aab1bd;letter-spacing:2px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#35e68b;box-shadow:0 0 12px #35e68b;margin-right:8px}
+main{width:min(1200px,92vw);margin:34px auto 60px}.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;letter-spacing:2px;margin-bottom:20px}.topline b{color:var(--red);font-weight:600}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;min-height:390px}
+.intro h1{font-size:clamp(38px,6vw,70px);line-height:.98;letter-spacing:2px;margin:0 0 16px}.intro h1 span{color:var(--red);text-shadow:0 0 28px #ff263855}.intro p{color:#aeb4c0;line-height:1.7;max-width:520px;font-size:14px}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.pill{border:1px solid #383d49;border-radius:3px;padding:7px 10px;color:#b9bfca;font-size:10px;letter-spacing:1.4px}
+.reactor-wrap{display:grid;place-items:center;min-height:350px;position:relative}.reactor{width:250px;height:250px;border-radius:50%;position:relative;display:grid;place-items:center;border:1px solid #ff263866;box-shadow:0 0 50px #ff263822,inset 0 0 35px #ff26381a;animation:float 5s ease-in-out infinite}
+.reactor:before,.reactor:after{content:"";position:absolute;border-radius:50%;border:1px dashed #ff465766;inset:14px;animation:spin 24s linear infinite}.reactor:after{inset:34px;border:2px solid transparent;border-top-color:#ff2638;border-bottom-color:#ff2638;animation:spin 8s linear infinite reverse}
+.core{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ff9aa4 8%,#ff2638 24%,#7b0617 62%,#16040a 100%);box-shadow:0 0 24px #ff2638,0 0 80px #ff263866;animation:pulse 2.5s ease-in-out infinite}
+.orbit{position:absolute;width:310px;height:110px;border:1px solid #ff263866;border-radius:50%;transform:rotate(-28deg)}.orbit.two{transform:rotate(62deg);width:300px;height:95px;border-color:#ff263833}
+.reactor-label{position:absolute;bottom:0;font-size:10px;letter-spacing:4px;color:#ff6876}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.1);filter:brightness(1.3)}}@keyframes float{50%{transform:translateY(-8px)}}
+.grid{display:grid;grid-template-columns:1.35fr .65fr;gap:18px;margin-top:20px}.panel{background:linear-gradient(145deg,#141720eF,#0d0f15f2);border:1px solid var(--line);border-radius:9px;box-shadow:0 15px 45px #0005}.panel-head{display:flex;justify-content:space-between;align-items:center;padding:17px 19px;border-bottom:1px solid #ffffff12}.panel-head h2{font-size:12px;letter-spacing:2px;margin:0}.panel-head small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.chat{height:320px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:13px}.msg{max-width:88%;padding:12px 14px;border-radius:6px;font-size:13px;line-height:1.55;white-space:pre-wrap}.bot{background:#1a1e29;border-left:2px solid var(--red);align-self:flex-start;color:#e6e8ed}.user{background:#35121a;border:1px solid #762130;align-self:flex-end;color:#fff}.sender{font-size:9px;letter-spacing:1.5px;color:#ff7885;margin-bottom:5px}
+.composer{padding:14px;border-top:1px solid #ffffff12;display:flex;gap:9px}.composer input{flex:1;min-width:0;background:#090b10;border:1px solid #343946;color:white;border-radius:5px;padding:13px;font-size:13px;outline:none}.composer input:focus{border-color:var(--red)}button{cursor:pointer;border:0;border-radius:5px;background:var(--red);color:white;padding:0 16px;font-weight:700;letter-spacing:1px;font-size:11px;transition:.2s}button:hover{filter:brightness(1.2);box-shadow:var(--glow)}button.secondary{background:#202530;border:1px solid #3b414e;color:#e7e9ef}.mic{width:44px;padding:0;font-size:17px}.mic.listening{background:#f4a000;animation:pulse 1s infinite}
+.side{display:flex;flex-direction:column;gap:18px}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:14px;max-height:360px;overflow:auto}.app{background:#0b0e14;border:1px solid #292f3b;border-radius:5px;padding:13px 10px;text-align:left;color:#e8eaf0;font-size:11px;display:flex;align-items:center;gap:9px;min-height:55px}.app i{font-style:normal;font-size:18px}.app:hover{border-color:#ff4253;background:#1a1016}
+.system{padding:15px 18px}.sysrow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ffffff0c;font-size:11px;color:#aeb4c0}.sysrow:last-child{border:0}.sysrow strong{color:#f2f3f6;font-weight:600}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.toolcard{padding:16px}.toolcard h3{font-size:11px;letter-spacing:1.5px;margin:0 0 8px}.toolcard p{font-size:11px;color:var(--muted);line-height:1.5;margin:0 0 14px}.toolcard button{height:34px;width:100%}
+.voice-bar{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:10px;padding:14px 18px;border-top:1px solid #ffffff12;align-items:center}
+.voice-bar label{display:flex;flex-direction:column;gap:5px;font-size:10px;letter-spacing:1px;color:var(--muted)}
+.voice-bar select,.voice-bar input[type=range]{width:100%;background:#090b10;border:1px solid #343946;color:var(--white);border-radius:5px;padding:7px 8px;font-size:11px}
+.notice{margin-top:18px;border:1px solid #5b3b21;background:#21170e;color:#d9b58c;padding:12px 15px;border-radius:5px;font-size:11px;line-height:1.6}
+footer{text-align:center;color:#656c79;font-size:9px;letter-spacing:2px;padding:28px 0}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center}.intro p{margin:auto}.pills{justify-content:center}.reactor-wrap{min-height:300px}.grid{grid-template-columns:1fr}.tools,.voice-bar{grid-template-columns:1fr}.topline{font-size:9px}.status{font-size:9px}.reactor{width:210px;height:210px}.orbit{width:260px}.chat{height:290px}}
+</style>
+</head>
+<body>
+<header><div class="brand">UL<span>TRON</span> <small style="font-size:9px;color:#777;letter-spacing:2px">AI CORE</small></div><div class="status"><span class="dot"></span>SYSTEM ONLINE · MOBILE PWA</div></header>
+<main>
+<div class="topline"><span>PERSONAL INTELLIGENCE SYSTEM / <b>VERSION 1.1</b></span><span id="clock">--:--:--</span></div>
+<section class="hero">
+<div class="intro"><h1>THE FUTURE<br>IS <span>UNDER</span><br>CONTROL.</h1><p>I am ULTRON. Your personal AI interface. Ask questions, customize my voice, launch native mobile apps via deep links, and install me to your home screen.</p><div class="pills"><span class="pill">MOBILE PWA</span><span class="pill">APP DEEP LINKS</span><span class="pill">VOICE TUNER</span></div></div>
+<div class="reactor-wrap"><div class="orbit"></div><div class="orbit two"></div><div class="reactor"><div class="core"></div></div><div class="reactor-label">NEURAL CORE // ACTIVE</div></div>
+</section>
+<section class="grid">
+<div class="panel"><div class="panel-head"><h2>ULTRON // CONVERSATION</h2><small id="voiceState">VOICE READY</small></div><div class="chat" id="chat"><div class="msg bot"><div class="sender">ULTRON</div>Systems online. I am ready. Use voice commands like "open camera", "call 9876543210", or "open spotify".</div></div><div class="voice-bar"><label>VOICE PROFILE<select id="voiceSelect"><option value="">System Default</option></select></label><label>PITCH <span id="pitchVal">0.48</span><input id="pitchRange" type="range" min="0.2" max="1.6" step="0.02" value="0.48"></label><label>SPEED <span id="rateVal">0.85</span><input id="rateRange" type="range" min="0.5" max="1.5" step="0.05" value="0.85"></label></div><div class="composer"><input id="prompt" placeholder="Give me a command or ask anything..." autocomplete="off"><button class="mic secondary" id="mic" title="Speak">🎙</button><button id="send">SEND</button></div></div>
+<div class="side">
+<div class="panel"><div class="panel-head"><h2>APP LAUNCHER</h2><small>DEEP LINKS + WEB</small></div><div class="quick-grid">
+<button class="app" data-app="instagram" data-url="https://www.instagram.com"><i>◎</i>Instagram</button>
+<button class="app" data-app="facebook" data-url="https://www.facebook.com"><i>f</i>Facebook</button>
+<button class="app" data-app="x" data-url="https://www.x.com"><i>𝕏</i>X / Twitter</button>
+<button class="app" data-app="threads" data-url="https://www.threads.net"><i>@</i>Threads</button>
+<button class="app" data-app="snapchat" data-url="https://www.snapchat.com"><i>👻</i>Snapchat</button>
+<button class="app" data-app="tiktok" data-url="https://www.tiktok.com"><i>♪</i>TikTok</button>
+<button class="app" data-app="linkedin" data-url="https://www.linkedin.com"><i>in</i>LinkedIn</button>
+<button class="app" data-app="pinterest" data-url="https://www.pinterest.com"><i>℘</i>Pinterest</button>
+<button class="app" data-app="reddit" data-url="https://www.reddit.com"><i>r</i>Reddit</button>
+<button class="app" data-app="discord" data-url="https://discord.com/app"><i>◈</i>Discord</button>
+<button class="app" data-app="telegram" data-url="https://web.telegram.org"><i>➤</i>Telegram</button>
+<button class="app" data-app="whatsapp" data-url="https://web.whatsapp.com"><i>◉</i>WhatsApp</button>
+<button class="app" data-app="youtube" data-url="https://www.youtube.com"><i>▶</i>YouTube</button>
+<button class="app" data-app="twitch" data-url="https://www.twitch.tv"><i>▣</i>Twitch</button>
+<button class="app" data-app="messenger" data-url="https://www.messenger.com"><i>ϟ</i>Messenger</button>
+<button class="app" data-app="gmail" data-url="https://mail.google.com"><i>✉</i>Gmail</button>
+<button class="app" data-app="spotify" data-url="https://www.spotify.com"><i>♫</i>Spotify</button>
+<button class="app" data-app="maps" data-url="https://maps.google.com"><i>⌖</i>Maps</button>
+</div></div>
+<div class="panel"><div class="panel-head"><h2>DEVICE STATUS</h2><small>PERMISSION LIMITED</small></div><div class="system"><div class="sysrow"><span>Platform</span><strong id="platform">Detecting…</strong></div><div class="sysrow"><span>Browser</span><strong id="browser">Detecting…</strong></div><div class="sysrow"><span>Network</span><strong id="network">Checking…</strong></div><div class="sysrow"><span>Battery</span><strong id="battery">Not available</strong></div></div></div>
+</div></section>
+<section class="tools">
+<div class="panel toolcard"><h3>◉ VOICE ENGINE</h3><p>Test your selected voice pitch, speed, and speech engine.</p><button class="secondary" id="voiceTest">TEST VOICE</button></div>
+<div class="panel toolcard"><h3>⌘ INSTALL ON PHONE</h3><p>Add to Home Screen (PWA) or install an Android APK wrapper.</p><button class="secondary" id="installGuide">INSTALL GUIDE</button></div>
+<div class="panel toolcard"><h3>✦ AI CONNECTION</h3><p>Connect a secure backend to enable real AI answers.</p><button class="secondary" id="connect">BACKEND SETTINGS</button></div>
+</section>
+<div class="notice"><b>MOBILE &amp; APP CONTROL REALITY:</b> Browsers and PWAs cannot freely toggle Wi-Fi, read notifications, or force-close other apps. Deep links (<code>intent://</code>, <code>tel:</code>, <code>mailto:</code>, <code>spotify:</code>) can open installed apps on Android/iOS, while full phone automation requires a native wrapper (Capacitor/TWA) or Android automation (Accessibility Service / MacroDroid / Tasker).</div>
+<footer>ULTRON PERSONAL AI INTERFACE · MOBILE EDITION</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const chat=$('chat');
+const VOICE_PREF_KEY='ultron_voice_prefs_v1';
+let voiceOn=true,recognition=null,ownerGreetingDone=false;
+
+const deepLinks={
+  instagram:{scheme:'instagram://app',intent:'intent://instagram.com/#Intent;package=com.instagram.android;end'},
+  facebook:{scheme:'fb://',intent:'intent://#Intent;package=com.facebook.katana;end'},
+  x:{scheme:'twitter://',intent:'intent://#Intent;package=com.twitter.android;end'},
+  twitter:{scheme:'twitter://',intent:'intent://#Intent;package=com.twitter.android;end'},
+  threads:{scheme:'barcelona://',intent:'intent://#Intent;package=com.instagram.barcelona;end'},
+  snapchat:{scheme:'snapchat://',intent:'intent://#Intent;package=com.snapchat.android;end'},
+  tiktok:{scheme:'snssdk1233://',intent:'intent://#Intent;package=com.zhiliaoapp.musically;end'},
+  linkedin:{scheme:'linkedin://',intent:'intent://#Intent;package=com.linkedin.android;end'},
+  pinterest:{scheme:'pinterest://',intent:'intent://#Intent;package=com.pinterest;end'},
+  reddit:{scheme:'reddit://',intent:'intent://#Intent;package=com.reddit.frontpage;end'},
+  discord:{scheme:'discord://',intent:'intent://#Intent;package=com.discord;end'},
+  telegram:{scheme:'tg://',intent:'intent://#Intent;package=org.telegram.messenger;end'},
+  whatsapp:{scheme:'whatsapp://',intent:'intent://#Intent;package=com.whatsapp;end'},
+  youtube:{scheme:'vnd.youtube://',intent:'intent://www.youtube.com/#Intent;package=com.google.android.youtube;end'},
+  twitch:{scheme:'twitch://',intent:'intent://#Intent;package=tv.twitch.android.app;end'},
+  messenger:{scheme:'fb-messenger://',intent:'intent://#Intent;package=com.facebook.orca;end'},
+  gmail:{scheme:'googlegmail://',intent:'intent://#Intent;package=com.google.android.gm;end'},
+  drive:{scheme:'googledrive://',intent:'intent://#Intent;package=com.google.android.apps.docs;end'},
+  spotify:{scheme:'spotify:',intent:'intent://#Intent;package=com.spotify.music;end'},
+  maps:{scheme:'geo:0,0',intent:'intent://maps.google.com/#Intent;package=com.google.android.apps.maps;end'}
+};
+
+const webFallback={
+  instagram:'https://www.instagram.com',facebook:'https://www.facebook.com',x:'https://www.x.com',
+  twitter:'https://www.x.com',threads:'https://www.threads.net',snapchat:'https://www.snapchat.com',
+  tiktok:'https://www.tiktok.com',linkedin:'https://www.linkedin.com',pinterest:'https://www.pinterest.com',
+  reddit:'https://www.reddit.com',discord:'https://discord.com/app',telegram:'https://web.telegram.org',
+  whatsapp:'https://web.whatsapp.com',youtube:'https://www.youtube.com',twitch:'https://www.twitch.tv',
+  messenger:'https://www.messenger.com',gmail:'https://mail.google.com',drive:'https://drive.google.com',
+  spotify:'https://www.spotify.com',maps:'https://maps.google.com',google:'https://www.google.com'
+};
+
+function loadVoicePrefs(){
+  try{return JSON.parse(localStorage.getItem(VOICE_PREF_KEY))||{voiceName:'',pitch:0.48,rate:0.85};}
+  catch{return {voiceName:'',pitch:0.48,rate:0.85};}
+}
+function saveVoicePrefs(){
+  const prefs={voiceName:$('voiceSelect').value,pitch:parseFloat($('pitchRange').value),rate:parseFloat($('rateRange').value)};
+  localStorage.setItem(VOICE_PREF_KEY,JSON.stringify(prefs));
+  $('pitchVal').textContent=prefs.pitch.toFixed(2);
+  $('rateVal').textContent=prefs.rate.toFixed(2);
+}
+function populateVoices(){
+  if(!('speechSynthesis'in window))return;
+  const voices=speechSynthesis.getVoices();
+  const prefs=loadVoicePrefs();
+  const sel=$('voiceSelect');
+  const current=sel.value||prefs.voiceName;
+  sel.innerHTML='<option value="">System Default (Auto)</option>';
+  voices.forEach(v=>{
+    const opt=document.createElement('option');
+    opt.value=v.name;
+    opt.textContent=`${v.name} (${v.lang})`;
+    sel.appendChild(opt);
+  });
+  if(current)sel.value=current;
+  $('pitchRange').value=prefs.pitch;
+  $('rateRange').value=prefs.rate;
+  $('pitchVal').textContent=Number(prefs.pitch).toFixed(2);
+  $('rateVal').textContent=Number(prefs.rate).toFixed(2);
+}
+if('speechSynthesis'in window){
+  populateVoices();
+  speechSynthesis.onvoiceschanged=populateVoices;
+}
+$('voiceSelect').onchange=saveVoicePrefs;
+$('pitchRange').oninput=saveVoicePrefs;
+$('rateRange').oninput=saveVoicePrefs;
+
+function addMessage(text,who='bot'){
+  const el=document.createElement('div');el.className='msg '+who;
+  const label=document.createElement('div');label.className='sender';label.textContent=who==='bot'?'ULTRON':'YOU';
+  const body=document.createElement('div');body.textContent=text;
+  el.append(label,body);chat.appendChild(el);chat.scrollTop=chat.scrollHeight;
+}
+function speak(text){
+  if(!voiceOn||!('speechSynthesis'in window))return;
+  speechSynthesis.cancel();
+  const prefs=loadVoicePrefs();
+  const u=new SpeechSynthesisUtterance(text);
+  u.rate=prefs.rate||0.85;
+  u.pitch=prefs.pitch||0.48;
+  u.volume=1;
+  const voices=speechSynthesis.getVoices();
+  const chosen=voices.find(v=>v.name===prefs.voiceName)||voices.find(x=>/en/i.test(x.lang)&&/male|david|mark|alex|daniel|guy|aaron/i.test(x.name))||voices.find(x=>/en/i.test(x.lang));
+  if(chosen)u.voice=chosen;
+  speechSynthesis.speak(u);
+}
+function greetOwner(){
+  if(ownerGreetingDone)return;ownerGreetingDone=true;
+  speak('Welcome back, Boss. ULTRON mobile core is online.');
+}
+window.addEventListener('pointerdown',greetOwner,{once:true});
+window.addEventListener('keydown',greetOwner,{once:true});
+function reply(text){addMessage(text);speak(text);}
+
+function launchApp(name,fallbackUrl){
+  const isAndroid=/Android/i.test(navigator.userAgent);
+  const cfg=deepLinks[name];
+  if(cfg){
+    const target=isAndroid&&cfg.intent?cfg.intent:cfg.scheme;
+    const timer=setTimeout(()=>{if(fallbackUrl)window.open(fallbackUrl,'_blank','noopener');},1100);
+    window.addEventListener('visibilitychange',()=>clearTimeout(timer),{once:true});
+    window.location.href=target;
+    return;
+  }
+  if(fallbackUrl)window.open(fallbackUrl,'_blank','noopener');
+}
+
+function processCommand(raw){
+  const q=raw.trim();if(!q)return;
+  addMessage(q,'user');$('prompt').value='';
+  const s=q.toLowerCase();
+
+  const callMatch=s.match(/(?:call|dial)\s+([+\d\s-]{5,})/);
+  if(callMatch){
+    const num=callMatch[1].replace(/[^\d+]/g,'');
+    reply('Dialing '+num+'.');
+    window.location.href='tel:'+num;
+    return;
+  }
+  const mailMatch=s.match(/(?:email|mail)\s+([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})/);
+  if(mailMatch){
+    reply('Opening mail composer for '+mailMatch[1]+'.');
+    window.location.href='mailto:'+mailMatch[1];
+    return;
+  }
+  if(s.includes('open camera')||s.includes('take photo')){
+    reply('Opening camera picker.');
+    const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.capture='environment';inp.click();
+    return;
+  }
+  for(const name of Object.keys(webFallback)){
+    if(s.includes('open '+name)||s.includes('launch '+name)){
+      reply('Launching '+name+'.');
+      launchApp(name,webFallback[name]);
+      return;
+    }
+  }
+  if(s.includes('what time')||s==='time'){reply('The current time is '+new Date().toLocaleTimeString()+'.');return;}
+  if(s.includes('what date')||s.includes("today's date")){reply('Today is '+new Date().toLocaleDateString(undefined,{dateStyle:'full'})+'.');return;}
+  if(s.includes('hello')||s.includes('hi ultron')){reply('Greetings. All systems are operational. How may I assist you?');return;}
+  if(s.includes('help')||s.includes('commands')){reply('Try: "open spotify", "open whatsapp", "call +919876543210", "open camera", "search for space news", or ask the time.');return;}
+  if(s.startsWith('search for ')){
+    const term=q.slice(11);
+    window.open('https://www.google.com/search?q='+encodeURIComponent(term),'_blank','noopener');
+    reply('Searching the web for '+term+'.');
+    return;
+  }
+  if(window.ULTRON_API_URL){
+    reply('Connecting to the AI core…');
+    fetch(window.ULTRON_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})})
+      .then(r=>r.json()).then(d=>reply(d.reply||d.response||'The AI service returned no response.'))
+      .catch(()=>reply('I could not reach the AI service. Check your backend connection.'));
+    return;
+  }
+  reply('Command received. Connect window.ULTRON_API_URL to enable full AI reasoning.');
+}
+
+$('send').onclick=()=>processCommand($('prompt').value);
+$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter')processCommand($('prompt').value);});
+document.querySelectorAll('.app').forEach(b=>b.onclick=()=>{
+  const name=b.dataset.app;const url=b.dataset.url;
+  reply('Launching '+b.textContent.trim()+'.');
+  launchApp(name,url);
+});
+$('voiceTest').onclick=()=>reply('Voice check complete. Pitch and speed settings are saved on this device.');
+$('installGuide').onclick=()=>reply('To run as a phone app: host over HTTPS with a manifest.json + service worker, then tap Add to Home Screen. For full OS app control, wrap in Capacitor or Android WebView.');
+$('connect').onclick=()=>reply('Set window.ULTRON_API_URL to your backend endpoint returning { "reply": "..." }. Never embed API keys in HTML.');
+$('mic').onclick=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){reply('Speech recognition is not supported in this browser. Try Chrome over HTTPS.');return;}
+  if(recognition){recognition.stop();return;}
+  recognition=new SR();recognition.lang='en-IN';recognition.interimResults=false;
+  recognition.onstart=()=>{$('mic').classList.add('listening');$('voiceState').textContent='LISTENING…';};
+  recognition.onend=()=>{$('mic').classList.remove('listening');$('voiceState').textContent='VOICE READY';recognition=null;};
+  recognition.onerror=()=>reply('Microphone access or speech recognition failed.');
+  recognition.onresult=e=>processCommand(e.results[0][0].transcript);
+  recognition.start();
+};
+function tick(){$('clock').textContent=new Date().toLocaleTimeString();}tick();setInterval(tick,1000);
+const ua=navigator.userAgent;
+$('platform').textContent=/Android/i.test(ua)?'Android':/iPhone|iPad/i.test(ua)?'iOS':/Win/i.test(ua)?'Windows':/Mac/i.test(ua)?'macOS':'Other';
+$('browser').textContent=/Edg/i.test(ua)?'Edge':/Chrome/i.test(ua)?'Chrome':/Firefox/i.test(ua)?'Firefox':'Browser';
+function net(){$('network').textContent=navigator.onLine?'Online':'Offline';}net();window.addEventListener('online',net);window.addEventListener('offline',net);
+if(navigator.getBattery){
+  navigator.getBattery().then(b=>{
+    const update=()=>{$('battery').textContent=Math.round(b.level*100)+'%'+(b.charging?' · Charging':'');};
+    update();b.addEventListener('levelchange',update);b.addEventListener('chargingchange',update);
+  }).catch(()=>{});
+}
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch((err) => {
+      console.error('Service worker registration failed:', err);
+    });
+  });
+}
+</script>
+</body>
+</html>
